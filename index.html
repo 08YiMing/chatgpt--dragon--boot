@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080a12">
+  <title>ChatGPT 启动</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; height: 100%; background: #080a12; color: #fff; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    body { display: grid; place-items: center; overflow: hidden; }
+    main { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; gap: 18px; }
+    video { width: 100%; max-width: 1100px; max-height: 72vh; object-fit: contain; background: #000; border-radius: 12px; }
+    .actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; justify-content: center; }
+    button { border: 0; border-radius: 999px; padding: 13px 22px; font-size: 16px; font-weight: 600; color: #080a12; background: #fff; }
+    button.secondary { color: #fff; background: #252a38; }
+    p { margin: 0; color: #aeb5c5; font-size: 14px; text-align: center; }
+  </style>
+</head>
+<body>
+  <main>
+    <video id="intro" playsinline preload="auto">
+      <source src="media/startup.mp4" type="video/mp4">
+      你的浏览器不支持视频播放。
+    </video>
+    <div class="actions">
+      <button id="start">播放启动动画</button>
+      <button id="skip" class="secondary">跳过并打开 ChatGPT</button>
+    </div>
+    <p id="status">点击“播放启动动画”后开始播放；播放结束将自动进入 ChatGPT。</p>
+  </main>
+  <script>
+    const video = document.getElementById('intro');
+    const start = document.getElementById('start');
+    const skip = document.getElementById('skip');
+    const status = document.getElementById('status');
+    const destination = 'https://chatgpt.com/';
+
+    function goToChatGPT() { window.location.replace(destination); }
+
+    start.addEventListener('click', async () => {
+      start.disabled = true;
+      status.textContent = '启动动画播放中…';
+      try {
+        await video.play();
+        start.hidden = true;
+      } catch (error) {
+        status.textContent = '视频无法播放。请确认 media/startup.mp4 已上传，然后重试或跳过。';
+        start.disabled = false;
+      }
+    });
+
+    skip.addEventListener('click', goToChatGPT);
+    video.addEventListener('ended', goToChatGPT);
+    video.addEventListener('error', () => {
+      status.textContent = '未找到视频文件。请将获授权的视频放入 media/startup.mp4。';
+      start.disabled = false;
+    });
+  </script>
+</body>
+</html>
